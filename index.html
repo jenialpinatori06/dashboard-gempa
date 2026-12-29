@@ -1,0 +1,42 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risiko Gempa Indonesia Barat</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f3d4c"><link rel="icon" href="icon-192.png">
+<style>
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#eef3f3;color:#122a32}
+header{background:#0f3d4c;color:#fff;padding:20px max(16px,4vw)}h1{margin:0;font-size:1.6rem}h2{font-size:1rem;margin:0 0 10px;font-weight:600;color:#252423}
+header .tag{margin:4px 0 8px}header .src{margin:0;font-size:.85rem;color:#bcd6dc}
+header .src a{color:#fff;text-decoration:underline;text-underline-offset:2px}header .src a:hover{color:#ffd166}
+main{padding:16px max(16px,4vw);display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.w{grid-column:1/-1}section{background:#fff;padding:16px;border-radius:10px;min-width:0;box-shadow:0 1px 4px rgba(15,61,76,.1)}
+@media(max-width:640px){main{grid-template-columns:1fr}}
+label{margin-right:16px;display:inline-block}select{font:inherit;padding:4px}
+#kpi{background:none;padding:0;box-shadow:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.kpi-card{background:#fff;padding:14px 16px;border-radius:10px;border-left:4px solid #1d7a8c;box-shadow:0 1px 4px rgba(15,61,76,.1);min-width:0}
+.kpi-label{font-size:.78rem;color:#605e5c;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.kpi-card b{display:block;font-size:1.9rem;color:#252423;line-height:1.2;margin:6px 0 2px}
+.kpi-card small{font-size:.78rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi-empty{grid-column:1/-1;background:#fff;padding:16px;border-radius:10px;box-shadow:0 1px 4px rgba(15,61,76,.1)}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation}small{color:#526b73}
+.sum{margin:10px 0 0;padding-top:8px;border-top:1px solid #e3ecec;font-size:.86rem;line-height:1.45;color:#2c4852}
+.sum b{color:#0b5cad}
+.map-box{position:relative}.map-box canvas{border-radius:8px;background:#dcebed}#map{cursor:grab}
+.layers{position:absolute;top:10px;left:10px;display:flex;background:rgba(37,36,35,.82);border-radius:6px;overflow:hidden;z-index:2}
+.layers button{border:0;background:transparent;color:#fff;font:12px/1 system-ui,sans-serif;padding:8px 10px;cursor:pointer}
+.layers button.on{background:#118dff}.layers button:hover{background:rgba(17,141,255,.65)}
+.map-attr{position:absolute;right:4px;bottom:4px;max-width:78%;text-align:right;background:rgba(15,61,76,.72);color:#fff;font-size:10px;line-height:1.25;padding:2px 5px;border-radius:4px;pointer-events:none}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:34px;height:34px;border:0;border-radius:6px;background:rgba(37,36,35,.82);color:#fff;font:18px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.zoom button:hover{background:#118dff}.zoom button:disabled{opacity:.4;cursor:default}
+.tip{position:fixed;z-index:10;background:#1b3a5c;color:#fff;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:260px}
+.tip strong{display:block;margin-bottom:2px}
+</style></head><body>
+<header><h1>Risiko Gempa Indonesia Barat</h1><p class="tag">Pemantauan gempa untuk membantu menentukan prioritas mitigasi</p><p class="src">Sumber data: <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">USGS Earthquake Catalog — earthquake.usgs.gov/earthquakes/search</a></p></header>
+<main>
+<section class="w"><label>Dari tahun <select id="from"></select></label><label>Sampai <select id="to"></select></label><label>Magnitudo minimum <select id="mag"><option>4<option selected>4.5<option>5<option>6<option>7</select></label></section>
+<section class="w" id="kpi"></section>
+<section><h2>Peta episentrum</h2><div class="map-box"><canvas id="map" width="600" height="372"></canvas><div class="layers"><button type="button" id="lyr-sat" class="on">Satelit</button><button type="button" id="lyr-street">Peta</button></div><div class="zoom"><button type="button" id="zoom-in" title="Perbesar" aria-label="Perbesar">+</button><button type="button" id="zoom-out" title="Perkecil" aria-label="Perkecil">−</button><button type="button" id="zoom-reset" title="Reset zoom" aria-label="Reset zoom">⟲</button></div><div class="map-attr" id="map-attr"></div></div><p class="sum" id="sum-map"></p><small>Lapisan satelit dengan citra Esri World Imagery; tombol <b>Peta</b> untuk beralih ke peta jalan Esri World Street Map. Warna titik: oranye dangkal (&lt;70 km), kuning menengah (70–300 km), biru dalam (&gt;300 km); ukuran mengikuti magnitudo. Scroll untuk zoom, seret untuk menggeser, klik dua kali untuk memperbesar.</small></section>
+<section><h2>Jumlah gempa per tahun</h2><canvas id="year" width="600" height="320"></canvas><p class="sum" id="sum-year"></p></section>
+<section><h2>Sebaran magnitudo</h2><canvas id="mags" width="600" height="320"></canvas><p class="sum" id="sum-mags"></p></section>
+<section><h2>Kedalaman</h2><canvas id="deep" width="600" height="320"></canvas><p class="sum" id="sum-deep"></p></section>
+<section><h2>10 lokasi acuan paling sering</h2><canvas id="top" width="600" height="320"></canvas><p class="sum" id="sum-top"></p></section>
+<section class="w"><small>Sumber: <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener">USGS Earthquake Catalog</a>. Cakupan data hanya Indonesia bagian barat. Pencatatan gempa kecil di masa lalu kurang lengkap, jadi kenaikan jumlah tidak selalu berarti gempa makin sering. Tahun terakhir bisa belum penuh.</small></section>
+</main><script src="data.js"></script><script src="app.js"></script></body></html>
